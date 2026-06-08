@@ -1,0 +1,48 @@
+document_type: custom
+display_name: Custom / Generic Report
+version: 3
+
+# Mode Custom / Generic: cek typo, kapitalisasi, spasi, dan tanda baca
+# pada file Word (.docx) atau PDF menggunakan rule cepat tanpa API.
+generic_typo_wordlist: config/lexicons/list_1.0.0.txt
+
+# Kedua bahasa didukung — checker akan mencocokkan setiap kata terhadap
+# wordlist yang sama tanpa memfilter berdasarkan bahasa dokumen.
+generic_typo_languages:
+  - id
+  - en
+
+# Untuk PDF berbasis gambar/scan, OCR sering menghasilkan artefak kata.
+# Default dibuat nonaktif agar Custom / Generic tidak menampilkan temuan palsu.
+generic_enable_pdf_ocr: false
+generic_typo_check_ocr: false
+generic_format_check_ocr: false
+
+
+generic_typo_use_stemming: true
+generic_typo_preferred_corrections:
+  tercermin: tecermin
+
+generic_typo_ignore_words:
+  - Bank
+  - Indonesia
+  - BI
+  - IKK
+  - IKE
+  - IEK
+
+source_of_truth:
+  primary: wordlist_txt
+
+indicators: []
+
+rules:
+  validate_generic_wordlist_typo: true
+  validate_generic_format: true
+  validate_text_quality: false
+  validate_terminology: false
+  validate_direction: false
+  validate_data_vs_excel: false
+  validate_pdf_vs_excel: false
+  validate_bilingual: false
+  validate_pdf_ocr: false

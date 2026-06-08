@@ -1,0 +1,100 @@
+document_type: survei_konsumen
+display_name: Survei Konsumen
+version: 1
+
+languages:
+  id: Bahasa Indonesia
+  en: English
+
+source_of_truth:
+  primary: excel
+  description: Excel sumber data menjadi rujukan utama untuk validasi angka.
+
+periods:
+  id_months:
+    - Januari
+    - Februari
+    - Maret
+    - April
+    - Mei
+    - Juni
+    - Juli
+    - Agustus
+    - September
+    - Oktober
+    - November
+    - Desember
+  en_months:
+    - January
+    - February
+    - March
+    - April
+    - May
+    - June
+    - July
+    - August
+    - September
+    - October
+    - November
+    - December
+
+indicators:
+  - code: IKK
+    name_id: Indeks Keyakinan Konsumen
+    name_en: Consumer Confidence Index
+    alias_id:
+      - IKK
+      - Indeks Keyakinan Konsumen
+      - keyakinan konsumen
+    alias_en:
+      - CCI
+      - Consumer Confidence Index
+      - consumer confidence
+    excel_sheet_priority:
+      - Tabel 1
+
+  - code: IKE
+    name_id: Indeks Kondisi Ekonomi Saat Ini
+    name_en: Current Economic Condition Index
+    alias_id:
+      - IKE
+      - Indeks Kondisi Ekonomi Saat Ini
+      - kondisi ekonomi saat ini
+    alias_en:
+      - CECI
+      - Current Economic Condition Index
+      - current economic condition
+    excel_sheet_priority:
+      - Tabel 1
+
+  - code: IEK
+    name_id: Indeks Ekspektasi Konsumen
+    name_en: Consumer Expectation Index
+    alias_id:
+      - IEK
+      - Indeks Ekspektasi Konsumen
+      - ekspektasi konsumen
+    alias_en:
+      - CEI
+      - Consumer Expectation Index
+      - consumer expectation
+    excel_sheet_priority:
+      - Tabel 1
+
+rules:
+  optimistic_threshold: 100
+  validate_text_quality: true
+  validate_terminology: true
+  validate_direction: true
+  validate_data_vs_excel: true
+  validate_pdf_vs_excel: true
+  validate_bilingual: true
+  validate_pdf_ocr: true
+  decimal_separator_id: comma
+  decimal_separator_en: dot
+
+text_quality:
+  enable_fuzzy_typo: true
+  enable_punctuation: true
+  enable_capitalization: true
+  ignore_pdf_sentence_start_capitalization: true
